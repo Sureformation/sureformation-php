@@ -1,0 +1,12 @@
+# Changelog
+
+All notable changes to this package are documented here. The format follows Keep a Changelog; versions follow SemVer.
+
+## Unreleased
+
+## 0.1.0 - 2026-12-09
+
+- First release: formations (UK and Ireland), companies, filings, service requests, documents, products, name check, partner, balance, customers, webhook endpoints, events and the sandbox simulator.
+- Retries 429, 5xx and network errors with backoff, honouring `Retry-After`; an automatic `Idempotency-Key` on every POST.
+- One exception class per error type, cursor auto-pagination, and webhook signature verification (300 s tolerance).
+- Irish signatures: `formations->signatures()`, `formations->uploadSignedSignaturePages()`, `signature_collection` on create, `filings->signaturePages()` and `filings->uploadSignedSignaturePages()`; `companies->uploadDocument()`; new webhook events `formation.signatures_required`, `formation.signatures_completed`, `filing.awaiting_signature`, `company.claim_verified` and `company.claim_rejected`.
