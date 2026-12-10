@@ -11,8 +11,17 @@ use Sureformation\SureformationObject;
  */
 final class NameCheckService extends AbstractService
 {
-    public function check(string $market, string $name, array $options = []): SureformationObject
+    /**
+     * @param  array{idempotency_key?: string|null, headers?: array<string, string>}  $options
+     * @param  string|null  $companyType  UK only: `private_shares`, `private_guarantee`, `plc` or `llp`, so the ending is checked against the type. The API rejects it for `ie`.
+     */
+    public function check(string $market, string $name, array $options = [], ?string $companyType = null): SureformationObject
     {
-        return $this->get('name-check', ['market' => $market, 'name' => $name], $options);
+        $query = ['market' => $market, 'name' => $name];
+        if ($companyType !== null) {
+            $query['company_type'] = $companyType;
+        }
+
+        return $this->get('name-check', $query, $options);
     }
 }

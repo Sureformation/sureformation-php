@@ -4,6 +4,8 @@ All notable changes to this package are documented here. The format follows Keep
 
 ## Unreleased
 
+- `nameCheck->check()` takes an optional fourth argument, `$companyType` (`private_shares`, `private_guarantee`, `plc` or `llp`; UK only), so the name ending is checked against the company type.
+
 ## 0.1.0 - 2026-12-09
 
 - First release: formations (UK and Ireland), companies, filings, service requests, documents, products, name check, partner, balance, customers, webhook endpoints, events and the sandbox simulator.

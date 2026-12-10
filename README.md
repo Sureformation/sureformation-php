@@ -26,6 +26,8 @@ $sf = new SureformationClient(getenv('SUREFORMATION_API_KEY')); // sf_test_...
 
 // 1. Is the name free?
 $check = $sf->nameCheck->check('uk', 'Acme Widgets Ltd');
+// Optional, UK only: check the ending against the company type (private_shares, private_guarantee, plc, llp)
+// $check = $sf->nameCheck->check('uk', 'Acme Widgets Ltd', [], 'private_shares');
 if (! $check['can_proceed']) {
     exit($check['message']);
 }

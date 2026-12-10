@@ -94,6 +94,20 @@ final class ClientTest extends TestCase
         $this->assertFalse($this->request()->hasHeader('Idempotency-Key'));
     }
 
+    public function test_name_check_sends_company_type_only_when_given(): void
+    {
+        $sf = $this->client([
+            self::json(200, ['data' => ['can_proceed' => true]]),
+            self::json(200, ['data' => ['can_proceed' => true]]),
+        ]);
+
+        $sf->nameCheck->check('uk', 'Acme Widgets Ltd');
+        $sf->nameCheck->check('uk', 'Acme Widgets LLP', [], 'llp');
+
+        $this->assertStringNotContainsString('company_type', $this->request(0)->getUri()->getQuery());
+        $this->assertStringContainsString('company_type=llp', $this->request(1)->getUri()->getQuery());
+    }
+
     public function test_post_gets_an_idempotency_key_that_survives_retries(): void
     {
         $sf = $this->client([self::problem(503, 'server_error'), self::json(201, ['data' => ['id' => 'frm_1']])]);
