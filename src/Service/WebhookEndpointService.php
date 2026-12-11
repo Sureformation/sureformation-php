@@ -18,7 +18,9 @@ final class WebhookEndpointService extends AbstractService
     }
 
     /**
-     * @param  array{url: string, events?: list<string>, description?: string|null, enabled?: bool}  $params
+     * A new endpoint always starts enabled: `enabled` may be `true` or left out (use update() to switch it off).
+     *
+     * @param  array{url: string, events: list<string>, description?: string|null, enabled?: true}  $params
      */
     public function create(array $params, array $options = []): SureformationObject
     {
@@ -31,6 +33,8 @@ final class WebhookEndpointService extends AbstractService
     }
 
     /**
+     * `enabled: false` switches the endpoint off; `true` switches it back on after it was turned off for failing.
+     *
      * @param  array{url?: string, events?: list<string>, description?: string|null, enabled?: bool}  $params
      */
     public function update(string $endpointId, array $params, array $options = []): SureformationObject

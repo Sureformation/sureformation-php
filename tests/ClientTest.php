@@ -318,6 +318,18 @@ final class ClientTest extends TestCase
         }
     }
 
+    public function test_the_balance_and_its_ledger_are_read_per_market(): void
+    {
+        $sf = $this->client([self::json(200, ['data' => ['balance' => 0]]), self::json(200, ['data' => [], 'meta' => ['next_cursor' => null]])]);
+
+        $sf->balance->retrieve('ie');
+        iterator_to_array($sf->balance->entries('uk', ['limit' => 10]));
+
+        $this->assertStringEndsWith('/balance?market=ie', (string) $this->request(0)->getUri());
+        $this->assertStringContainsString('market=uk', (string) $this->request(1)->getUri()->getQuery());
+        $this->assertStringContainsString('limit=10', (string) $this->request(1)->getUri()->getQuery());
+    }
+
     public function test_sandbox_simulate_and_top_up(): void
     {
         $sf = $this->client([self::json(200, ['data' => []]), self::json(200, ['data' => []])]);
