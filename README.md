@@ -131,6 +131,7 @@ $sf->sandbox->simulateFiling($filing->id, 'accepted');               // accepted
 | `serviceRequests` | `retrieve`, `submit` |
 | `documents` | `download` |
 | `products` | `all` |
+| `officeAddresses` | `all` |
 | `nameCheck` | `check` |
 | `balance` | `retrieve`, `entries` |
 | `customers` | `all`, `create`, `retrieve`, `update` |

@@ -23,7 +23,7 @@ use Sureformation\Exception\SureformationException;
  */
 final class HttpTransport
 {
-    public const VERSION = '0.2.0';
+    public const VERSION = '0.3.0';
 
     private const RETRYABLE_STATUSES = [429, 500, 502, 503, 504];
 

@@ -108,6 +108,26 @@ final class ClientTest extends TestCase
         $this->assertStringContainsString('company_type=llp', $this->request(1)->getUri()->getQuery());
     }
 
+    public function test_office_addresses_are_listed_with_filters(): void
+    {
+        $sf = $this->client([self::json(200, ['data' => [[
+            'id' => 7,
+            'label' => 'London office',
+            'is_default' => true,
+            'registered_office' => ['supplied' => true, 'products' => ['registered-office']],
+            'service_address' => ['supplied' => false, 'products' => []],
+        ]]])]);
+
+        $addresses = $sf->officeAddresses->all(['product' => 'registered-office', 'jurisdiction' => 'england-wales']);
+
+        $this->assertSame('GET', $this->request()->getMethod());
+        $this->assertSame('/v1/office-addresses', $this->request()->getUri()->getPath());
+        $this->assertStringContainsString('product=registered-office', $this->request()->getUri()->getQuery());
+        $this->assertStringContainsString('jurisdiction=england-wales', $this->request()->getUri()->getQuery());
+        $this->assertSame(7, $addresses->data[0]->id);
+        $this->assertTrue($addresses->data[0]->registered_office['supplied']);
+    }
+
     public function test_post_gets_an_idempotency_key_that_survives_retries(): void
     {
         $sf = $this->client([self::problem(503, 'server_error'), self::json(201, ['data' => ['id' => 'frm_1']])]);

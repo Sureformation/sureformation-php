@@ -107,13 +107,21 @@ final class FormationService extends AbstractService
         return $this->put('formations/'.self::id($formationId).'/company', $params, $options);
     }
 
-    /** @param  array<string, mixed>  $params */
+    /**
+     * Send an address in `registered_office`, or `use_office_service: true` (optionally with `office_address_id`) for an office supplied with an ordered product.
+     *
+     * @param  array<string, mixed>  $params
+     */
     public function updateRegisteredOffice(string $formationId, array $params, array $options = []): SureformationObject
     {
         return $this->put('formations/'.self::id($formationId).'/registered-office', $params, $options);
     }
 
-    /** @param  array<string, mixed>  $params */
+    /**
+     * A person's service address can be `use_service_address_service: true` (optionally with `service_address_id`) for an address supplied with an ordered product.
+     *
+     * @param  array<string, mixed>  $params
+     */
     public function addPerson(string $formationId, array $params, array $options = []): SureformationObject
     {
         return $this->post('formations/'.self::id($formationId).'/people', $params, $options);

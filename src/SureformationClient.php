@@ -13,6 +13,7 @@ use Sureformation\Service\EventService;
 use Sureformation\Service\FilingService;
 use Sureformation\Service\FormationService;
 use Sureformation\Service\NameCheckService;
+use Sureformation\Service\OfficeAddressService;
 use Sureformation\Service\PartnerService;
 use Sureformation\Service\ProductService;
 use Sureformation\Service\SandboxService;
@@ -47,6 +48,8 @@ final class SureformationClient
 
     public readonly ProductService $products;
 
+    public readonly OfficeAddressService $officeAddresses;
+
     public readonly NameCheckService $nameCheck;
 
     public readonly BalanceService $balance;
@@ -78,6 +81,7 @@ final class SureformationClient
         $this->serviceRequests = new ServiceRequestService($this->transport);
         $this->documents = new DocumentService($this->transport);
         $this->products = new ProductService($this->transport);
+        $this->officeAddresses = new OfficeAddressService($this->transport);
         $this->nameCheck = new NameCheckService($this->transport);
         $this->balance = new BalanceService($this->transport);
         $this->customers = new CustomerService($this->transport);
