@@ -118,6 +118,8 @@ A `sf_test_` key never files anything or charges anything. Top up, then move a s
 $sf->sandbox->topUp('uk', 50000);                                   // minor units
 $sf->sandbox->simulateFormation($formation->id, 'incorporated');     // approved | changes_requested | incorporated | rejected
 $sf->sandbox->simulateFiling($filing->id, 'accepted');               // accepted | rejected
+$sf->sandbox->simulateFormation($formation->id, 'incorporated', ['incorporated_on' => '2025-01-15']); // backdated
+$sf->sandbox->simulateCompany($company->id, 'claim_verified');       // claim_verified | claim_rejected (Irish claims)
 ```
 
 ## Resources
@@ -137,7 +139,7 @@ $sf->sandbox->simulateFiling($filing->id, 'accepted');               // accepted
 | `customers` | `all`, `create`, `retrieve`, `update` |
 | `webhookEndpoints` | `all`, `create`, `retrieve`, `update`, `remove`, `rotateSecret` |
 | `events` | `all`, `retrieve` |
-| `sandbox` | `simulateFormation`, `simulateFiling`, `topUp` |
+| `sandbox` | `simulateFormation`, `simulateFiling`, `simulateCompany`, `topUp` |
 
 Each call returns a `Sureformation\SureformationObject`: read fields as properties or array keys (`$f->status`, `$f['customer_id']`); nested objects are plain arrays. Lists return a `Collection`. If an endpoint has no method yet, `$sf->request('GET', 'path', $query, $body)` calls it. Money is an integer in minor units (pence or cent). List filters on formations and companies: `limit` (1 to 100), `customer_id`, `external_reference`, `created_from`, `created_to`, `q`, `status`.
 

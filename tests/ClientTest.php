@@ -361,4 +361,16 @@ final class ClientTest extends TestCase
         $this->assertSame('{"market":"uk","amount":50000}', (string) $this->request(1)->getBody());
         $this->assertStringEndsWith('/sandbox/balance/top-up', (string) $this->request(1)->getUri());
     }
+
+    public function test_sandbox_backdates_an_incorporation_and_simulates_a_claim(): void
+    {
+        $sf = $this->client([self::json(200, ['data' => []]), self::json(200, ['data' => []])]);
+
+        $sf->sandbox->simulateFormation('frm_1', 'incorporated', ['incorporated_on' => '2025-01-15']);
+        $sf->sandbox->simulateCompany('co_1', 'claim_verified');
+
+        $this->assertSame('{"outcome":"incorporated","incorporated_on":"2025-01-15"}', (string) $this->request(0)->getBody());
+        $this->assertSame('{"outcome":"claim_verified"}', (string) $this->request(1)->getBody());
+        $this->assertStringEndsWith('/sandbox/companies/co_1/simulate', (string) $this->request(1)->getUri());
+    }
 }
