@@ -128,7 +128,7 @@ $sf->sandbox->simulateCompany($company->id, 'claim_verified');       // claim_ve
 |---|---|
 | `partner` | `retrieve` |
 | `formations` | `all`, `create`, `retrieve`, `update`, `submit`, `cancel`, `events`, `documents`, `uploadDocument`, `uploadSignedSignaturePages`, `signatures`, `updateCompany`, `updateRegisteredOffice`, `addPerson`, `updatePerson`, `removePerson`, `addShareClass`, `removeShareClass`, `addShareholding`, `removeShareholding`, `updateGuarantees`, `updateCompliance`, `updateDeclarations` |
-| `companies` | `all`, `create` (import), `retrieve`, `update`, `services`, `documents`, `uploadDocument`, `filings`, `createFiling`, `serviceRequests`, `createServiceRequest` |
+| `companies` | `all`, `create` (import), `retrieve`, `update`, `refresh`, `b1Prefill`, `services`, `documents`, `uploadDocument`, `filings`, `createFiling`, `serviceRequests`, `createServiceRequest` |
 | `filings` | `retrieve`, `update`, `submit`, `cancel`, `uploadFile`, `uploadSignedSignaturePages`, `signaturePages`, `payLateFee` |
 | `serviceRequests` | `retrieve`, `submit` |
 | `documents` | `download` |

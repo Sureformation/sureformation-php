@@ -43,6 +43,24 @@ final class CompanyService extends AbstractService
         return $this->patch('companies/'.self::id($companyId), $params, $options);
     }
 
+    /**
+     * Re-read the company from Companies House or the CRO (once per company every 10 minutes) and return it updated.
+     * A `company.updated` webhook lists what changed.
+     */
+    public function refresh(string $companyId, array $options = []): SureformationObject
+    {
+        return $this->post('companies/'.self::id($companyId).'/refresh', [], $options);
+    }
+
+    /**
+     * Irish companies: what a new B1 (annual return) starts from, read fresh from the CRO, keyed by the B1 `data`
+     * fields (register_directors, register_secretaries, register_office, members, annual_return_date, made_up_to...).
+     */
+    public function b1Prefill(string $companyId, array $options = []): SureformationObject
+    {
+        return $this->get('companies/'.self::id($companyId).'/filings/B1/prefill', [], $options);
+    }
+
     public function services(string $companyId, array $options = []): Collection
     {
         return $this->list('companies/'.self::id($companyId).'/services', [], $options);

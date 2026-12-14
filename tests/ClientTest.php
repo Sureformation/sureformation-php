@@ -362,6 +362,20 @@ final class ClientTest extends TestCase
         $this->assertStringEndsWith('/sandbox/balance/top-up', (string) $this->request(1)->getUri());
     }
 
+    public function test_companies_refresh_and_b1_prefill(): void
+    {
+        $sf = $this->client([self::json(200, ['data' => ['id' => 'co_1']]), self::json(200, ['data' => ['register_loaded' => true]])]);
+
+        $sf->companies->refresh('co_1');
+        $prefill = $sf->companies->b1Prefill('co_1');
+
+        $this->assertSame('POST', $this->request(0)->getMethod());
+        $this->assertStringEndsWith('/companies/co_1/refresh', (string) $this->request(0)->getUri());
+        $this->assertSame('GET', $this->request(1)->getMethod());
+        $this->assertStringEndsWith('/companies/co_1/filings/B1/prefill', (string) $this->request(1)->getUri());
+        $this->assertTrue($prefill->register_loaded);
+    }
+
     public function test_sandbox_backdates_an_incorporation_and_simulates_a_claim(): void
     {
         $sf = $this->client([self::json(200, ['data' => []]), self::json(200, ['data' => []])]);
